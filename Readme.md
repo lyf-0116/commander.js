@@ -996,6 +996,17 @@ program -b subcommand
 program subcommand -b
 ```
 
+Use `.enableSharedOptions()` when a parameter contract has a small set of global fields (such as region or tier) declared on the root command and business-specific options on each subcommand. In this mode, ancestor options are recognised on either side of the subcommand, the leaf action receives the effective merged values from `.opts()`, and the Global Options help section uses the same option matching set.
+
+When the same option name is declared at multiple levels, explicit CLI assignments are ordered across the command chain and the latest explicit assignment wins for the leaf contract; defaults still prefer the nearest command. Cross-level `conflicts()` relationships and shared mandatory checks are also evaluated along the invoked command chain.
+
+Example file: [shared-options-contract.js](./examples/shared-options-contract.js)
+
+```sh
+release deploy --region us-east --tier premium --package app.tgz
+release --region us-east deploy --package app.tgz
+```
+
 By default, options are recognised before and after command-arguments. To only process options that come
 before the command-arguments, use `.passThroughOptions()`. This lets you pass the arguments and following options through to another program
 without needing to use `--` to end the option processing.

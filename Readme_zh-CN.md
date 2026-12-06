@@ -936,6 +936,17 @@ program -b subcommand
 program subcommand -b
 ```
 
+当一份参数契约把区域、档位等少量全局字段挂在根命令，而业务参数挂在各子命令时，可以使用`.enableSharedOptions()`。启用后，祖先命令声明的选项在子命令前后都能被识别，叶子命令的 action 通过`.opts()`拿到合并后的有效取值，帮助中的 Global Options 章节也与解析器使用同一套选项集合。
+
+如果同名选项在多个层级都有声明，显式 CLI 赋值会沿命令链记录顺序，叶子契约以最后一次显式赋值为准；默认值仍优先使用最近层级的默认值。跨层级的`conflicts()`关系和必填检查也会沿实际调用的命令链执行。
+
+示例代码：[shared-options-contract.js](./examples/shared-options-contract.js)
+
+```sh
+release deploy --region us-east --tier premium --package app.tgz
+release --region us-east deploy --package app.tgz
+```
+
 默认情况下，选项在命令参数前后均可被识别。如要使选项仅在命令参数前被识别，可以使用`.passThroughOptions()`。这样可以把参数和跟随的选项传递给另一程序，而无需使用`--`来终止选项解析。
 如要在子命令中使用此功能，必须首先启用带顺序的选项解析。
 

@@ -788,6 +788,15 @@ export class Command {
   enablePositionalOptions(positional?: boolean): this;
 
   /**
+   * Treat ancestor options as one shared parameter contract.
+   *
+   * Descendant commands can parse ancestor options before or after the subcommand
+   * boundary. Overlapping names use explicit assignment order, with the latest
+   * assignment winning in `opts()` and `optsWithGlobals()`.
+   */
+  enableSharedOptions(shared?: boolean): this;
+
+  /**
    * Pass through options that come after command-arguments rather than treat them as command-options,
    * so actual command-options come before command-arguments. Turning this on for a subcommand requires
    * positional options to have been enabled on the program (parent commands).

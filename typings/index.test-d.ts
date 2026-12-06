@@ -333,6 +333,10 @@ expectType<commander.Command>(program.allowExcessArguments(false));
 expectType<commander.Command>(program.enablePositionalOptions());
 expectType<commander.Command>(program.enablePositionalOptions(false));
 
+// enableSharedOptions
+expectType<commander.Command>(program.enableSharedOptions());
+expectType<commander.Command>(program.enableSharedOptions(false));
+
 // passThroughOptions
 expectType<commander.Command>(program.passThroughOptions());
 expectType<commander.Command>(program.passThroughOptions(false));
